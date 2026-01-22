@@ -55,7 +55,7 @@ export default function ChatView() {
     const PROMPT = JSON.stringify(messages) + ': ' + Prompt.CHAT_PROMPT;
 
     // Gửi request đến API AI để sinh câu trả lời.
-    const result = await axios.post('/api/ai-chat', {
+    const result = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/gen-ai-code`, {
       prompt: PROMPT,
     });
 
